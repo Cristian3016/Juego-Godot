@@ -10,8 +10,13 @@ var blackboard : Blackboard
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	for hurtbox in hurtboxes:
-		hurtbox.was_hit.connect(_on_was_hit)
+		if is_instance_valid(hurtbox):
+			if not hurtbox.was_hit.is_connected(_on_was_hit):
+				hurtbox.was_hit.connect(_on_was_hit)
 
 
 func before_run(p_actor: Node, p_blackboard: Blackboard) -> void:
